@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C2 Panel</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <h1>C2 Command & Control Panel</h1>
+  </header>
+
+  <main>
+    <section class="panel-section">
+      <h2>Connected Clients</h2>
+      <table id="bots">
+        <thead>
+          <tr>
+            <th>IP Address</th>
+            <th>HWID</th>
+            <th>Last Signal</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="terminal" class="panel-section hidden">
+      <h2>Remote Shell: <span id="term-ip"></span></h2>
+      <pre id="term-output" class="terminal-output"></pre>
+      <input id="term-input" class="terminal-input" placeholder="Enter command and press Enter" />
+      <button id="close-shell-btn">Close Shell</button>
+    </section>
+
+    <section class="panel-section">
+      <h2>Payload PE</h2>
+      <div class="file-upload">
+        <label>IP: <input id="payload-ip" type="text" /></label>
+        <label>File: <input type="file" id="payload-file" /></label>
+        <button id="send-payload-btn">Send PE</button>
+      </div>
+      <pre id="payload-status" class="status-output"></pre>
+    </section>
+
+    <section class="panel-section">
+      <h2>.NET</h2>
+      <div class="file-upload">
+        <label>IP: <input id="dotnet-ip" type="text" /></label>
+        <label>File: <input type="file" id="dotnet-file" /></label>
+        <button id="send-dotnet-btn">Send .NET</button>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <h2>Reflective Shellcode</h2>
+      <div class="file-upload">
+        <label>IP: <input id="reflective-ip" type="text" /></label>
+        <label>File: <input type="file" id="reflective-file" /></label>
+        <button id="send-reflective-btn">Send Reflective</button>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <h2>Generate config.h</h2>
+      <form id="configForm">
+        <label for="define1">Define 1:</label>
+        <input type="text" id="define1" name="define1" placeholder="#define VALUE1" required />
+        <label for="define2">Define 2:</label>
+        <input type="text" id="define2" name="define2" placeholder="#define VALUE2" required />
+        <button type="submit">Generate config.h</button>
+      </form>
+      <pre id="configOutput" class="code-output"></pre>
+    </section>
+
+    <section class="panel-section">
+      <h2>Build Loader</h2>
+      <button id="build-loader-btn">Build loader.exe</button>
+      <pre id="build-status" class="status-output"></pre>
+      <a id="download-packed" href="#" download="loader_packed.exe" style="display:none;">Download loader_packed.exe</a>
+    </section>
+
+    <section class="panel-section">
+      <h2>File Manager</h2>
+      <div class="file-upload">
+        <label>Path: <input id="fm-path" value="." type="text" /></label>
+        <button id="list-files-btn">Update</button>
+      </div>
+      <ul id="files"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 C2 Panel by Obsidian Labs</p>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
